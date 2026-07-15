@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三维迷宫</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="container">
+    <!-- 左上：XY 切片（俯视图） -->
+    <div id="view-xy" class="view">
+      <div class="label">XY 俯视 (当前楼层 Z)</div>
+    </div>
+    <!-- 右上：YZ 切片（从+X看纵剖面） -->
+    <div id="view-yz" class="view">
+      <div class="label">YZ 纵剖 (当前深度 X)</div>
+    </div>
+    <!-- 左下：XZ 切片（从-Y看纵剖面） -->
+    <div id="view-xz" class="view">
+      <div class="label">XZ 纵剖 (当前高度 Y)</div>
+    </div>
+    <!-- 右下：信息栏 -->
+    <div id="info-panel">
+      <h3>信息</h3>
+      <div id="position">X:0 Y:0 Z:0</div>
+      <div id="timer">用时: 00:00</div>
+      <div id="hint-count">提示: 0 步</div>
+      <button id="hint-btn">提示 (H)</button>
+      <button id="restart-btn">重新开始 (R)</button>
+      <div class="controls-hint">
+        <p>W/S: Y轴上下</p>
+        <p>A/D: X轴左右</p>
+        <p>空格/Shift: Z轴升降</p>
+        <p>H: 提示一步</p>
+        <p>R: 重新开始</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通关遮罩 -->
+  <div id="win-overlay" class="hidden">
+    <div id="win-message">
+      <h1 id="win-title">恭喜通关！</h1>
+      <p id="win-time">用时: 00:00</p>
+      <p id="win-hint-info"></p>
+      <button id="win-restart-btn">重新开始</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

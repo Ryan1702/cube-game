@@ -1,0 +1,40 @@
+{
+  "name": "cube-maze",
+  "version": "1.0.0",
+  "description": "Electron 三维迷宫游戏 - 10×10×10 正方体迷宫",
+  "author": "Cube Maze Team",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --mac --win",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.cubemaze.app",
+    "productName": "Cube Maze",
+    "mac": {
+      "target": "dmg",
+      "artifactName": "Cube-Maze-${version}-mac.dmg"
+    },
+    "win": {
+      "target": "portable",
+      "artifactName": "Cube-Maze-${version}-win.exe"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "node_modules/**"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^25.1.8"
+  },
+  "allowScripts": {
+    "electron@*": true,
+    "electron-builder@*": true
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+electron-bin/
+dist/
+*.dmg
+*.exe
+.DS_Store
+Thumbs.db
+plan.md
+CLAUDE.md

@@ -1,0 +1,195 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  height: 100vh;
+  width: 100vw;
+  gap: 4px;
+  padding: 4px;
+}
+
+.view {
+  position: relative;
+  background: #16213e;
+  border: 2px solid #0f3460;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.label {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  font-size: 13px;
+  color: #94a3b8;
+  z-index: 10;
+  pointer-events: none;
+  background: rgba(0,0,0,0.4);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+#info-panel {
+  background: #16213e;
+  border: 2px solid #0f3460;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+}
+
+#info-panel h3 {
+  font-size: 18px;
+  color: #e2e8f0;
+  margin-bottom: 4px;
+}
+
+#position {
+  font-size: 20px;
+  font-weight: bold;
+  color: #60a5fa;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+}
+
+#timer {
+  font-size: 16px;
+  color: #94a3b8;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+}
+
+#restart-btn {
+  margin-top: 8px;
+  padding: 8px 24px;
+  font-size: 15px;
+  background: #0f3460;
+  color: #e0e0e0;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#restart-btn:hover {
+  background: #1e4a7a;
+}
+
+#hint-count {
+  font-size: 14px;
+  color: #22c55e;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+}
+
+#hint-btn {
+  padding: 6px 20px;
+  font-size: 14px;
+  background: #f59e0b;
+  color: #1a1a2e;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+#hint-btn:hover {
+  background: #fbbf24;
+}
+
+#hint-btn:disabled {
+  background: #475569;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.controls-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* 通关遮罩 */
+#win-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#win-overlay.hidden {
+  display: none;
+}
+
+#win-message {
+  background: #16213e;
+  border: 3px solid #f59e0b;
+  border-radius: 16px;
+  padding: 40px 60px;
+  text-align: center;
+  animation: pop-in 0.4s ease-out;
+}
+
+#win-message h1 {
+  font-size: 36px;
+  color: #f59e0b;
+  margin-bottom: 12px;
+}
+
+#win-message p {
+  font-size: 18px;
+  color: #e2e8f0;
+  margin-bottom: 10px;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+}
+
+#win-hint-info {
+  font-size: 16px;
+  color: #f87171;
+  margin-bottom: 16px;
+}
+
+#win-restart-btn {
+  padding: 10px 32px;
+  font-size: 16px;
+  background: #f59e0b;
+  color: #1a1a2e;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+#win-restart-btn:hover {
+  background: #fbbf24;
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
